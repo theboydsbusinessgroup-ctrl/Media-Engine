@@ -43,6 +43,8 @@ button[disabled]{opacity:.6;cursor:default}
 .ok{border:1px solid #D9A441;border-radius:8px;padding:1.25rem;background:#1F1A16}
 .ok:focus{outline:none}
 .ok p:last-child{margin-bottom:0}
+.sale{margin-top:1.75rem;padding:.9rem 1rem;border:1px solid #D9A441;border-radius:8px;color:#F4ECDE}
+.sale+.full{margin-top:1rem}
 .dl{display:inline-block;font-weight:700;font-size:1.125rem}
 ul.list{padding-left:1.2rem;margin:0 0 1rem}
 ul.list li{margin-bottom:.5rem}
@@ -90,6 +92,7 @@ h1{font-size:2.75rem}
 <li>Three house syrups</li>
 <li>The stir-or-shake rule</li>
 </ul>
+<p class="sale" id="sale" hidden>Cyber Weekend: 40% off every guide through Monday, Nov 30, 11:59 PM Central. The full guide is $5.40, and the discount applies automatically at checkout.</p>
 <p class="full"><a href="https://boydsbusiness.gumroad.com/l/yknubt?utm_source=landing&amp;utm_medium=free_sample_page&amp;utm_campaign=behindthebar-ebook">Want all six bottles now? Get the full guide for $9</a></p>
 <p><a href="https://boydsbusiness.gumroad.com/?utm_source=landing&amp;utm_medium=free_sample_page&amp;utm_campaign=store">See all guides and holiday party kits</a></p>
 <footer>
@@ -101,6 +104,7 @@ h1{font-size:2.75rem}
 (function(){
 var form=document.getElementById('signup-form'),email=document.getElementById('email'),age=document.getElementById('age'),btn=document.getElementById('submit'),err=document.getElementById('error');
 var URL_='https://assets.mailerlite.com/jsonp/2654713/forms/201104561033709246/subscribe';
+var sale=document.getElementById('sale');if(sale&&Date.now()<Date.UTC(2026,11,1,5,59,0)){sale.hidden=false;}
 form.noValidate=true;
 form.addEventListener('submit',function(e){
 e.preventDefault();
