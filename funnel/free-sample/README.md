@@ -14,8 +14,8 @@ Posts (form-urlencoded, via fetch; plain HTML POST fallback without JavaScript) 
 - Account ID: 2654713
 - Form ID: 201104561033709246 (embedded form "One Bottle - Free Bottle 1 Sample Signup")
 - Fields: `fields[email]`, `ml-submit=1`, `anticsrf=true`
-- Group: `One Bottle - Free Bottle 1 Sample` (ID 199388444430960218). The form uses double opt-in. Joining the group triggers the automation `One Bottle - Welcome Series (5 emails)` (ID 199388445643114064; the name says 5 but it holds 3 emails): email 1 at once, email 2 after 2 days, email 3 after 3 more days.
-- The success state also links straight to the sample PDF on Google Drive, because the confirmation email was observed landing in Gmail spam on 2026-11-28 (no authenticated sending domain).
+- Group: `One Bottle - Free Bottle 1 Sample` (ID 199388444430960218). Double opt-in was turned off on the form on 2026-11-28, so a signup is active at once. Joining the group triggers the automation `One Bottle - Welcome Series (5 emails)` (ID 199388445643114064; the name says 5 but it holds 3 emails): email 1 at once, email 2 after 2 days, email 3 after 3 more days.
+- The success state also links straight to the sample PDF on Google Drive, so the visitor gets it even if the email lands in spam (no authenticated sending domain as of 2026-11-28).
 
 Success is detected from `"success": true` in the JSON reply.
 

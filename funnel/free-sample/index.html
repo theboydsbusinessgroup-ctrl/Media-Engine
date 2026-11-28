@@ -79,7 +79,7 @@ h1{font-size:2.75rem}
 <button type="submit" id="submit">Send my free sample</button>
 <p class="error" id="error" role="alert"></p>
 <p class="consent">You'll get the free Bottle 1 sample plus practical cocktail tips and occasional offers from The Boyds Business Group. Unsubscribe anytime. <a href="privacy.html">Privacy policy</a></p>
-<noscript><p class="consent">After you submit, check your inbox (and spam) for a confirmation email. Your sample link arrives once you confirm.</p></noscript>
+<noscript><p class="consent">After you submit, check your inbox (and spam) for an email with your sample link.</p></noscript>
 </form>
 </div>
 </div>
@@ -120,7 +120,7 @@ fetch(URL_,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlenc
 .then(function(d){
 if(d&&d.success===true){
 var box=document.getElementById('signup');
-box.innerHTML='<div class="ok" tabindex="-1" role="status"><p><strong>Your free sample is ready.</strong></p><p><a class="dl" href="https://drive.google.com/file/d/1zwLIC0mHQyqcGU37NxjZkbyghoB0yr28/view" target="_blank" rel="noopener">Open the Bottle 1 sample (PDF)</a></p><p class="muted">One more step: we just sent a confirmation email from The Boyds Business Group. Confirm it to get the cocktail tips that follow. If you don\'t see it, check spam or promotions and mark it as not spam.</p></div>';
+box.innerHTML='<div class="ok" tabindex="-1" role="status"><p><strong>Your free sample is ready.</strong></p><p><a class="dl" href="https://drive.google.com/file/d/1zwLIC0mHQyqcGU37NxjZkbyghoB0yr28/view" target="_blank" rel="noopener">Open the Bottle 1 sample (PDF)</a></p><p class="muted">We also emailed it to you from The Boyds Business Group, with cocktail tips to follow. If you don\'t see it, check spam or promotions and mark it as not spam.</p></div>';
 box.firstChild.focus();
 }else{throw new Error('failed');}
 })
