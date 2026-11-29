@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import build_corpus as B  # noqa: E402
 import common as C  # noqa: E402
 import corpus_metrics as M  # noqa: E402
+import make_batches as MB  # noqa: E402
 import originality_check as O  # noqa: E402
 import verify_quotes as V  # noqa: E402
 
@@ -259,6 +260,69 @@ class TestFixes(Base):
             code = quiet(F.main, ["--channel", "@x", "--out", out, "--tabs", "videos", "--passes", "0"])
         self.assertEqual(code, 1)
         self.assertEqual(open(keep).read(), "aaaaaaaaaaa|T|1|1\n")
+
+
+class MakeBatchesTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.out = os.path.join(self.tmp, "b.json")
+
+    def corpus(self, rows, as_object=False):
+        vids = []
+        for i, (sid, ser, words, tr) in enumerate(rows):
+            vids.append({"id": sid, "series": ser, "upload_date": "2026%04d" % (i + 1), "words": words,
+                         "has_transcript": tr, "path": os.path.join(self.tmp, ser, sid + ".txt"), "title": sid})
+        with open(os.path.join(self.tmp, "manifest.json"), "w") as f:
+            json.dump({"videos": vids} if as_object else vids, f)
+
+    def run_main(self, *extra):
+        with contextlib.redirect_stderr(io.StringIO()):
+            code = quiet(MB.main, ["--corpus", self.tmp, "--out", self.out] + list(extra))
+        data = json.load(open(self.out)) if code == 0 else None
+        return code, data
+
+    def test_word_limit(self):
+        self.corpus([("a", "s", 600, True), ("b", "s", 600, True), ("c", "s", 300, True)])
+        code, d = self.run_main("--max-words", "1000", "--prefix", "p")
+        self.assertEqual(code, 0)
+        self.assertEqual([b["paths"] for b in d], [["s/a.txt"], ["s/b.txt", "s/c.txt"]])
+        self.assertEqual(d[0]["b"], "p-01")
+        self.assertEqual(d[0]["mode"], "episode")
+
+    def test_video_limit_and_object_manifest(self):
+        self.corpus([(c, "s", 10, True) for c in "abcde"], as_object=True)
+        code, d = self.run_main("--max-videos", "2", "--mode", "short")
+        self.assertEqual([len(b["paths"]) for b in d], [2, 2, 1])
+        self.assertEqual(d[0]["mode"], "short")
+
+    def test_oversize_single_video(self):
+        self.corpus([("a", "s", 100, True), ("big", "s", 5000, True), ("c", "s", 100, True)])
+        code, d = self.run_main("--max-words", "1000")
+        self.assertEqual([b["paths"] for b in d], [["s/a.txt"], ["s/big.txt"], ["s/c.txt"]])
+
+    def test_series_and_exclude(self):
+        self.corpus([("a", "x", 10, True), ("b", "y", 10, True), ("c", "z", 10, True), ("d", "x", 10, False)])
+        code, d = self.run_main("--series", "x,y")
+        self.assertEqual(sorted(p for b in d for p in b["paths"]), ["x/a.txt", "y/b.txt"])
+        code, d = self.run_main("--exclude-series", "x")
+        self.assertEqual(sorted(p for b in d for p in b["paths"]), ["y/b.txt", "z/c.txt"])
+
+    def test_skip_finished_sheets(self):
+        self.corpus([("a", "s", 10, True), ("b", "s", 10, True), ("c", "s", 10, True)])
+        beats = os.path.join(self.tmp, "beats")
+        os.makedirs(beats)
+        open(os.path.join(beats, "a.md"), "w").write("# a\nCOUNTS: science=1\n")
+        open(os.path.join(beats, "b.md"), "w").write("# b\nunfinished\n")
+        code, d = self.run_main("--beats", beats)
+        self.assertEqual(d[0]["paths"], ["s/b.txt", "s/c.txt"])
+
+    def test_empty_result_and_missing_manifest(self):
+        self.corpus([("a", "s", 10, False)])
+        code, d = self.run_main()
+        self.assertEqual(code, 1)
+        os.remove(os.path.join(self.tmp, "manifest.json"))
+        code, d = self.run_main()
+        self.assertEqual(code, 1)
 
 
 if __name__ == "__main__":
