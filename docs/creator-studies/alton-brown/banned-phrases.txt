@@ -1,0 +1,109 @@
+# Banned phrases for original scripts built from the style study.
+# One entry per line, lower case. Matching is by whole-token phrase (originality_check.py --banned).
+# Sources: WHAT NOT TO COPY sections of lenses/science.md, history-tangents.md, persona-voice.md,
+# structure-pacing.md, formats-packaging.md; style-bible.md section 12; transcript regex counts.
+# Only strings distinctive enough that an original writer would never need them are listed.
+# Patterns that cannot be a fixed string (ingredients "brought to the party", "shall we" as a launch,
+# "software"/"hardware" as section labels, versioned dish names like "waffle 1.0", a lawyer or official
+# interrupting over safety, "I'll be back" over a cut) are scored by a human in rubric.md hard fail 2b.
+# A clean run of this list does NOT clear reworded bits: apply the noun-swap test.
+#
+# --- his name, shows, tours, platforms
+alton brown
+alton
+good eats
+good eats reloaded
+good eats the return
+alton brown cooks food
+pantry raid
+quarantine quitchen
+the browns make dinner
+an evening of alton brown
+an evening with alton brown
+alton brown live
+alton browncast
+altonbrown
+altonbrownlive
+#
+# --- recurring characters, cast, family, pets
+itchy and twitchy
+b a brown
+sid maxburg
+koko karl
+lady of the refrigerator
+refrigerator gnome
+lactose man
+mad french chef
+uncle bob boatwright
+scabigail
+elizabeth ingram
+wiener wonder
+#
+# --- signature lines and verbal bits
+enough talk
+enough chatter
+enough talking
+another show
+your patience will be rewarded
+food fans
+greetings food fans
+see you next time on
+thusly
+huzzah
+fetcheth
+said beast
+unitasker
+uni tasker
+multitasker
+multi tasker
+end of lecture
+end of wanky science model
+wanky science model
+step into my office
+lets get science y
+science y
+ovens lie
+micro brine
+tag team energy delivery system
+fiddlesticks
+not one damn thing
+a wee bit of history
+apocryphal nonsense
+assorted poppycock
+plethora of apocrypha
+100 verifiable
+this is going to make sense in a minute
+stuffing is evil
+hurry it up old man
+so palatial
+its not your show
+remember america
+thank you mr bond
+submitted for your approval
+og stat bev
+captain spatchcock
+nubbin factory
+moo juice
+chill chest
+keep it about the duck
+were not savages
+danger kitchen
+personality condom
+#
+# --- commerce bits
+a company with which i do not currently have any affiliation
+do not currently have any affiliation
+they dont pay me to say this yet
+not a sponsor but totally should be
+that is not a plug i paid retail
+i paid retail and i would do it again
+have you subscribed have you
+please subscribe wont you
+75 of you watching right now dont follow me
+thank you cows
+shameless i mean thats really shameless
+weve got a new sponsor
+no current affiliation
+episode 20 ish
+moo part
+always looking for center mass
