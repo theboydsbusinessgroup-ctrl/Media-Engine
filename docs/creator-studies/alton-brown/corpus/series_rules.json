@@ -1,0 +1,28 @@
+{
+  "rules": [
+    {"series": "abcf", "title_regex": "(?i)alton brown cooks food"},
+    {"series": "pantry-raid", "title_regex": "(?i)pantry raid"},
+    {"series": "quarantine-quitchen", "title_regex": "(?i)(quarantine quitchen|\\bQQ\\b|#QQ|bus bathroom|ab'?s bathroom|the brown'?s make dinner|air fryer)"},
+    {"series": "good-eats-reloaded", "title_regex": "(?i)reload"},
+    {"series": "good-eats-return", "title_regex": "(?i)(the return|good eats)"},
+    {"series": "tv-promos", "title_regex": "(?i)(worst cooks|chopped|iron chef|kitchen stadium|cutthroat)"},
+    {"series": "live-tour", "title_regex": "(?i)(tour|alton brown live|reason #|soundcheck|an evening of|eat your science|beyond the eats)"},
+    {"series": "how-to", "title_regex": "(?i)^(how to|how i)\\b"}
+  ],
+  "playlist_priority": [
+    "Pantry Raid",
+    "Quarantine Quitchen",
+    "Good Eats: Reloaded",
+    "Good Eats: The Return",
+    "Thanksgiving Good Eats",
+    "Game Day Good Eats",
+    "Good Eats",
+    "Recipes",
+    "Bitter Like Me",
+    "Food for Thought",
+    "Alton Brown Live",
+    "Worst Cooks in America",
+    "AB/TV",
+    "Shorts"
+  ]
+}

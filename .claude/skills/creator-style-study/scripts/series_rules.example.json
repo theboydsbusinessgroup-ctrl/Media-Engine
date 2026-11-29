@@ -1,0 +1,8 @@
+{
+  "rules": [
+    {"series": "Alton Brown Cooks Food", "title_regex": "Alton Brown Cooks Food"},
+    {"series": "Good Eats: Reloaded", "title_regex": "(?i)good eats.*reloaded"},
+    {"series": "Shorts", "title_regex": "(?i)#shorts"}
+  ],
+  "playlist_priority": []
+}
